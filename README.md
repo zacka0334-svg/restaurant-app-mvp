@@ -4,6 +4,8 @@
 **Reg No:** 9315  
 **Assignments:** A1 Restaurant App MVP (frontend) · **A2 Restaurant App with Server and Database**, Fall 2026
 
+▶️ **Demo video:** [Watch on YouTube](https://youtu.be/YJK7HI-pY0Q) · 🛒 **Full project download:** [Gumroad](https://sikanderdev.gumroad.com/l/dastarkhwan-a2)
+
 A React Native (Expo) restaurant app. Diners browse the menu, search and sort it, fill a cart, apply promo codes, place dine-in or takeaway orders, book tables and track their orders. Managers run incoming orders, reservations and the menu from a dashboard.
 
 In **A2** the app talks to a **Node.js + Express server** with a **MongoDB** database, so every phone sees the same menu, orders and bookings.
@@ -15,7 +17,7 @@ In **A2** the app talks to a **Node.js + Express server** with a **MongoDB** dat
 | **A2** App ↔ server code | [`src/api/client.js`](src/api/client.js), [`src/hooks/useApi.js`](src/hooks/useApi.js) |
 | **A2** Screenshots / video | [`A2/screenshots/`](A2/screenshots) · video: **ADD LINK** |
 | A1 SRS and UML | [`A1/SRS.pdf`](A1/SRS.pdf), [`A1/UML/`](A1/UML) |
-| A1 screenshots and demo video | [`docs/screenshots/`](docs/screenshots), [`docs/demo-video.mp4`](docs/demo-video.mp4) |
+| A1 screenshots and demo video | [`docs/screenshots/`](docs/screenshots), [YouTube](https://youtu.be/YJK7HI-pY0Q) · [`docs/demo-video.mp4`](docs/demo-video.mp4) |
 | Tests | [`__tests__/`](__tests__) (app), [`server/tests/`](server/tests) (server rules) |
 
 ---
@@ -301,4 +303,4 @@ All screenshots are from the app running on an Android phone in Expo Go.
 
 ## 8. Demo video
 
-▶️ [docs/demo-video.mp4](docs/demo-video.mp4) (about 2 minutes). It shows the complete flow: customer login, menu and search, cart and promo code, placing and tracking an order, table reservation, and the manager updating the order.
+▶️ [Watch on YouTube](https://youtu.be/YJK7HI-pY0Q) or [docs/demo-video.mp4](docs/demo-video.mp4) (about 2 minutes). It shows the complete flow: customer login, menu and search, cart and promo code, placing and tracking an order, table reservation, and the manager updating the order.

@@ -9,12 +9,13 @@ const MenuItem = require('./models/MenuItem');
 const Table = require('./models/Table');
 const Reservation = require('./models/Reservation');
 const Order = require('./models/Order');
+const Payment = require('./models/Payment');
 const { users, menuItems, tables } = require('./data/seedData');
 const { toDateKey } = require('./utils/rules');
 
 async function seed() {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URI, { dbName: 'restaurant_app' });
     console.log('MongoDB connected, seeding...');
 
     await Promise.all([
@@ -23,6 +24,7 @@ async function seed() {
       Table.deleteMany({}),
       Reservation.deleteMany({}),
       Order.deleteMany({}),
+      Payment.deleteMany({}),
     ]);
 
     // Passwords are hashed exactly like in register.

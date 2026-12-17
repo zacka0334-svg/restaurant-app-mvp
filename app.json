@@ -7,9 +7,18 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sikanderhayat.dastarkhwan",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsLocalNetworking": true
+        },
+        "NSLocalNetworkUsageDescription": "Dastarkhwan needs the local network to reach the restaurant server on your laptop."
+      }
     },
     "android": {
+      "package": "com.sikanderhayat.dastarkhwan",
       "adaptiveIcon": {
         "backgroundColor": "#E8F0EC",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -17,8 +26,23 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ed776ebc-abb0-4331-af47-47c44c862216"
+      }
     }
   }
 }

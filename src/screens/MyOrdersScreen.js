@@ -79,7 +79,12 @@ export default function MyOrdersScreen({ navigation }) {
               <Text style={{ color: colors.textMuted, fontSize: 12 }}>
                 {new Date(item.createdAt).toLocaleString()} · {item.items.reduce((s, i) => s + i.quantity, 0)} item(s)
               </Text>
-              <Text style={{ color: colors.text, fontWeight: '700', marginTop: 2 }}>{formatPrice(item.total)}</Text>
+              <Text style={{ color: colors.text, fontWeight: '700', marginTop: 2 }}>
+                {formatPrice(item.total)}
+                <Text style={{ color: item.payment?.status === 'Paid' ? colors.success : colors.textMuted, fontWeight: '600', fontSize: 12 }}>
+                  {item.payment?.status === 'Paid' ? `  · Paid (${item.payment.method})` : '  · Cash at restaurant'}
+                </Text>
+              </Text>
             </View>
             <View style={[styles.pill, { backgroundColor: statusColor(item.status, colors) }]}>
               <Text style={styles.pillText}>{item.status}</Text>

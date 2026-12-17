@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import Alert from '../utils/alert';
 import { useTheme } from '../context/ThemeContext';
 import { api } from '../api/client';
@@ -22,6 +23,7 @@ const MESSAGES = {
 export default function OrderTrackingScreen({ route }) {
   const { colors } = useTheme();
   const orderId = route.params?.orderId;
+  const justPlaced = !!route.params?.justPlaced;
 
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -81,6 +83,7 @@ export default function OrderTrackingScreen({ route }) {
   const finishedAt = isFinished ? new Date(order.updatedAt).getTime() : now;
   const elapsed = finishedAt - placedAt;
   const managerUpdated = (order.history || []).some((h) => h.by === 'manager');
+  const payment = order.payment || { method: 'Cash', status: 'Unpaid' };
 
   const cancel = async () => {
     try {
@@ -100,6 +103,20 @@ export default function OrderTrackingScreen({ route }) {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingBottom: spacing.xl * 2 }}>
+        {justPlaced ? (
+          <Card style={[styles.placed, { borderColor: colors.success }]}>
+            <Ionicons name="checkmark-circle" size={30} color={colors.success} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: colors.text, fontWeight: '900', fontSize: 17 }}>Order placed successfully</Text>
+              <Text style={{ color: colors.textMuted, fontSize: 12 }}>
+                {payment.status === 'Paid'
+                  ? `Paid with ${payment.method} · ${formatPrice(order.total)}`
+                  : `Pay ${formatPrice(order.total)} at the restaurant`}
+              </Text>
+            </View>
+          </Card>
+        ) : null}
+
         <Card style={{ alignItems: 'center' }}>
           <Text style={{ color: colors.textMuted, fontWeight: '600' }}>Order #{order.id.slice(-6).toUpperCase()}</Text>
           <Text style={[styles.status, { color: order.status === CANCELLED ? colors.danger : colors.primary }]}>{order.status}</Text>
@@ -128,6 +145,35 @@ export default function OrderTrackingScreen({ route }) {
           <Text style={{ color: colors.text, fontWeight: '900', marginTop: 8, fontSize: 16 }}>Total {formatPrice(order.total)}</Text>
         </Card>
 
+        <SectionTitle>Payment</SectionTitle>
+        <Card>
+          <View style={styles.payRow}>
+            <Text style={{ color: colors.textMuted }}>Method</Text>
+            <Text style={{ color: colors.text, fontWeight: '800' }}>
+              {payment.method === 'Cash' ? 'Cash at restaurant' : payment.method}
+            </Text>
+          </View>
+          <View style={styles.payRow}>
+            <Text style={{ color: colors.textMuted }}>Status</Text>
+            <Text style={{ color: payment.status === 'Paid' ? colors.success : colors.accent, fontWeight: '900' }}>
+              {payment.status === 'Paid' ? 'PAID' : 'UNPAID'}
+            </Text>
+          </View>
+          {payment.transactionId ? (
+            <View style={styles.payRow}>
+              <Text style={{ color: colors.textMuted }}>Transaction ID</Text>
+              <Text style={{ color: colors.text, fontWeight: '700' }}>{payment.transactionId}</Text>
+            </View>
+          ) : null}
+          <View style={styles.payRow}>
+            <Text style={{ color: colors.textMuted }}>Amount</Text>
+            <Text style={{ color: colors.text, fontWeight: '700' }}>{formatPrice(order.total)}</Text>
+          </View>
+          {payment.mode === 'test' ? (
+            <Text style={{ color: colors.textMuted, fontSize: 11, marginTop: 6 }}>Test mode: no real money was charged.</Text>
+          ) : null}
+        </Card>
+
         {canCancel(order.status) ? (
           <AppButton title="Cancel order" variant="outline" onPress={confirmCancel} style={{ marginTop: spacing.lg }} />
         ) : null}
@@ -137,6 +183,8 @@ export default function OrderTrackingScreen({ route }) {
 }
 
 const styles = StyleSheet.create({
+  placed: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md, borderWidth: 1.5 },
+  payRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 },
   status: { fontSize: 30, fontWeight: '900', marginVertical: 6 },
   timer: { alignItems: 'center', marginTop: spacing.lg },
   timerValue: { fontSize: 28, fontWeight: '900', fontVariant: ['tabular-nums'] },

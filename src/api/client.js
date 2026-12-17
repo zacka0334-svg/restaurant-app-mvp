@@ -11,16 +11,26 @@ import Constants from 'expo-constants';
 //   const MANUAL_BASE_URL = 'http://192.168.1.15:5000/api';
 // (Android emulator: 'http://10.0.2.2:5000/api')
 // ---------------------------------------------------------------------------
-const MANUAL_BASE_URL = '';
+// Development uses the server on this machine (or the Expo host on a phone).
+// Production builds use the deployed API.
+const PRODUCTION_BASE_URL = 'https://dastarkhwan-sikander-9315.netlify.app/api';
 
 const SERVER_PORT = 5000;
 const expoHost = Constants.expoConfig?.hostUri?.split(':')[0]; // e.g. "192.168.1.15"
-export const BASE_URL = MANUAL_BASE_URL || `http://${expoHost || 'localhost'}:${SERVER_PORT}/api`;
+const localBaseUrl = `http://${expoHost || 'localhost'}:${SERVER_PORT}/api`;
+export const BASE_URL = __DEV__ ? localBaseUrl : PRODUCTION_BASE_URL;
 
 // The JWT token of the logged-in user. AuthContext sets it after login.
 let authToken = null;
 export function setAuthToken(token) {
   authToken = token;
+}
+
+// Called when the server says our token is no longer valid (401), e.g. after
+// the demo server restarted. AuthContext uses it to log the user out.
+let onUnauthorized = null;
+export function setUnauthorizedHandler(handler) {
+  onUnauthorized = handler;
 }
 
 // Sends a request to the server and returns the JSON answer.
@@ -48,6 +58,9 @@ export async function api(path, { method = 'GET', body } = {}) {
 
   const data = await response.json().catch(() => null);
   if (!response.ok) {
+    if (response.status === 401 && authToken && onUnauthorized) {
+      onUnauthorized(); // session is dead -> back to the login screen
+    }
     const error = new Error((data && data.message) || `Request failed (${response.status})`);
     error.status = response.status;
     throw error;

@@ -1,0 +1,11 @@
+# Files EAS Build must NOT upload (secrets, server, big docs)
+node_modules/
+.expo/
+server/
+.env
+*.env
+docs/
+A1/
+A2/
+__tests__/
+A2-Viva-Guide.md

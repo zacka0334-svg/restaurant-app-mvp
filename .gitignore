@@ -43,3 +43,7 @@ server/.env
 # generated native folders
 /ios
 /android
+
+# hosting tool folders
+.netlify/
+.vercel/

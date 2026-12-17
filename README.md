@@ -6,13 +6,15 @@ A full-stack restaurant app. Customers order food and book tables from their pho
 
 **React Native (Expo) · Node.js · Express · MongoDB · JWT**
 
-▶️ [Watch the demo](https://youtu.be/YJK7HI-pY0Q) · 🛒 [Get the full project](https://sikanderdev.gumroad.com/l/dastarkhwan-a2) · ✉️ [Custom app work](mailto:sikanderhayat.dev@gmail.com)
+▶️ [Watch the demo](https://youtu.be/YJK7HI-pY0Q) · 📱 [Install the Android app (APK)](https://expo.dev/accounts/9315/projects/restaurant-app-mvp/builds/cdb25837-8d24-4317-8d75-af3dd35c9ab2) · 🛒 [Get the full project](https://sikanderdev.gumroad.com/l/dastarkhwan-a2) · ✉️ [Custom app work](mailto:sikanderhayat.dev@gmail.com)
 
 ## Features
 
 **For customers**
 - Browse the menu by category, search it and sort it by price or name
 - Cart with promo codes, dine-in or takeaway orders
+- Pay with **JazzCash**, **EasyPaisa** or cash; the order is placed only after the payment succeeds
+- Real dish photos on the menu
 - Live order tracking: Pending → Preparing → Ready → Served
 - Table reservations, with booked time slots blocked automatically
 - Favourites, saved login and dark mode
@@ -27,7 +29,28 @@ A full-stack restaurant app. Customers order food and book tables from their pho
 - Node.js + Express REST API with MongoDB (Mongoose)
 - Secure login with bcrypt and JWT, with customer and manager roles
 - Prices are totalled on the server, and double bookings are blocked (409)
+- Payments are checked on the server: the amount comes from the database, and one payment can pay for only one order
+- Live server on Netlify (Express as a serverless function) and an Android APK built with EAS Build
 - Postman collection, SRS documents, UML diagrams and automated tests
+
+## Payments: JazzCash and EasyPaisa
+
+On the order summary the customer picks **Cash**, **EasyPaisa** or **JazzCash**. For a wallet, they enter the mobile number and MPIN and tap **Pay**. The server works out the bill itself, records the payment, and returns a transaction ID. **Place order** is accepted only with a successful, unused payment.
+
+- **Test mode (default):** no wallet keys are needed. Any `03XXXXXXXXX` number and any 4-digit MPIN work, and no real money moves. This is what the live server uses.
+- **Sandbox mode:** add your JazzCash / EasyPaisa sandbox keys to `server/.env` (see `server/.env.example`), and the server calls the real sandbox APIs instead.
+
+| Menu with photos | Cart | JazzCash details | Payment successful |
+|---|---|---|---|
+| ![Menu](docs/screenshots/payments/11-menu-with-photos.png) | ![Cart](docs/screenshots/payments/12-cart-dine-in.png) | ![JazzCash details](docs/screenshots/payments/13-jazzcash-details.png) | ![JazzCash paid](docs/screenshots/payments/14-jazzcash-paid.png) |
+
+## Live server and Android app
+
+- **API:** `https://dastarkhwan-sikander-9315.netlify.app/api` (try `/api/health`). The Express app runs as a Netlify Function (`server/netlify/functions/api.js`, `server/netlify.toml`).
+- **APK:** [install page on Expo](https://expo.dev/accounts/9315/projects/restaurant-app-mvp/builds/cdb25837-8d24-4317-8d75-af3dd35c9ab2). Release builds use the live API; `npx expo start` uses the server on your own laptop (`src/api/client.js`).
+- **Build a new APK:** `npx eas-cli build -p android --profile apk`
+- **Deploy the server:** from `server/`, run `npx netlify-cli deploy --prod` (set `MONGO_URI` and `JWT_SECRET` in the Netlify site settings).
+- **Try it without Atlas:** `cd server && npm install && npm run demo` starts an in-memory MongoDB with the seed data.
 
 ---
 
@@ -152,6 +175,8 @@ In **A2** the app talks to a **Node.js + Express server** with a **MongoDB** dat
 | **A2** App ↔ server code | [`src/api/client.js`](src/api/client.js), [`src/hooks/useApi.js`](src/hooks/useApi.js) |
 | A1 SRS and UML | [`A1/SRS.pdf`](A1/SRS.pdf), [`A1/UML/`](A1/UML) |
 | Screenshots and demo video | [`docs/screenshots/`](docs/screenshots) · ▶️ [Demo on YouTube](https://youtu.be/YJK7HI-pY0Q) · [`docs/demo-video.mp4`](docs/demo-video.mp4) |
+| JazzCash / EasyPaisa payments (test + sandbox) | [`server/controllers/paymentController.js`](server/controllers/paymentController.js), [`src/screens/OrderSummaryScreen.js`](src/screens/OrderSummaryScreen.js), [screenshots](docs/screenshots/payments) |
+| Live server and APK | [Live server and Android app](#live-server-and-android-app) |
 | Tests | [`__tests__/`](__tests__) (app), [`server/tests/`](server/tests) (server rules) |
 
 ---

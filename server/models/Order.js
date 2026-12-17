@@ -33,6 +33,14 @@ const orderSchema = new mongoose.Schema(
     serviceCharge: { type: Number, required: true, min: 0 },
     salesTax: { type: Number, required: true, min: 0 },
     total: { type: Number, required: true, min: 0 },
+    // How the customer paid. A wallet payment is checked by the server
+    // (it must match this order's total) before the order is saved.
+    payment: {
+      method: { type: String, enum: ['Cash', 'EasyPaisa', 'JazzCash'], default: 'Cash' },
+      status: { type: String, enum: ['Unpaid', 'Paid'], default: 'Unpaid' },
+      transactionId: { type: String, default: null },
+      mode: { type: String, default: null }, // "test" or "sandbox"
+    },
     status: { type: String, enum: ORDER_STATUS_ENUM, default: 'Pending' },
     history: [
       {

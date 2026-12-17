@@ -2,9 +2,11 @@ const mongoose = require('mongoose');
 const Order = require('../models/Order');
 const MenuItem = require('../models/MenuItem');
 const Table = require('../models/Table');
+const Payment = require('../models/Payment');
 const handleError = require('../utils/handleError');
 const { computeTotals, checkStatusChange } = require('../utils/rules');
 const { PROMO_CODES } = require('../config/constants');
+const { findPaymentForOrder } = require('./paymentController');
 
 // POST /api/orders  (customer)
 // Body: { items: [{ id, quantity, note }], type, tableId, pickupTime, promoCode }
@@ -64,6 +66,29 @@ async function placeOrder(req, res) {
 
     const totals = computeTotals(lines, discountPercent);
 
+    // Payment: cash is paid at the restaurant. A wallet payment (EasyPaisa /
+    // JazzCash) must already be done for exactly this total: pay first, then order.
+    const wallet = String(req.body.payment?.method || 'cash').toLowerCase();
+    let payment = { method: 'Cash', status: 'Unpaid' };
+    let walletPayment = null;
+    if (wallet === 'easypaisa' || wallet === 'jazzcash') {
+      walletPayment = await findPaymentForOrder({
+        transactionId: req.body.payment.transactionId,
+        userId: req.user._id,
+        method: wallet,
+        total: totals.total,
+      });
+      if (!walletPayment) {
+        return res.status(400).json({ message: 'Payment not found or it does not match this order. Please pay again.' });
+      }
+      payment = {
+        method: walletPayment.name,
+        status: 'Paid',
+        transactionId: String(req.body.payment.transactionId),
+        mode: walletPayment.mode,
+      };
+    }
+
     const order = await Order.create({
       customer: req.user._id,
       customerName: req.user.fullName,
@@ -74,8 +99,14 @@ async function placeOrder(req, res) {
       pickupTime: type === 'Takeaway' ? pickupTime : undefined,
       promoCode: code,
       ...totals,
+      payment,
       history: [{ status: 'Pending', by: 'customer' }],
     });
+    if (walletPayment) await Payment.updateOne({ _id: walletPayment._id }, { used: true }); // one payment = one order
+    console.log(
+      `[order] #${String(order._id).slice(-6).toUpperCase()} placed by ${req.user.fullName} · Rs ${order.total} · ` +
+        `${payment.method}${payment.transactionId ? ` (${payment.status}, txn ${payment.transactionId})` : ' (pay at restaurant)'}`
+    );
     return res.status(201).json(order);
   } catch (error) {
     return handleError(res, error);

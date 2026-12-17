@@ -12,6 +12,7 @@ import useDebounce from '../hooks/useDebounce';
 import MenuItemCard from '../components/MenuItemCard';
 import { AppButton, Chip, EmptyState, Screen } from '../components/ui';
 import { radius, spacing } from '../theme/colors';
+import { PHOTO_CREDIT } from '../data/menuPhotos';
 
 const SORT_OPTIONS = [
   { key: 'default', label: 'Recommended' },
@@ -246,6 +247,11 @@ export default function MenuScreen({ navigation }) {
         scrollEventThrottle={16}
         keyboardShouldPersistTaps="handled"
         initialNumToRender={8}
+        ListFooterComponent={
+          visibleItems.length > 0 ? (
+            <Text style={{ color: colors.textMuted, fontSize: 11, textAlign: 'center', marginTop: spacing.sm }}>{PHOTO_CREDIT}</Text>
+          ) : null
+        }
         ListEmptyComponent={
           <EmptyState
             emoji="🔍"

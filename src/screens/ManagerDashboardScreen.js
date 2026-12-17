@@ -13,6 +13,7 @@ import { AppButton, Card, Chip, EmptyState, Field, Screen, SectionTitle } from '
 import { statusColor } from './MyOrdersScreen';
 import { radius, spacing } from '../theme/colors';
 import { formatPrice } from '../utils/pricing';
+import DishImage from '../components/DishImage';
 
 const TABS = [
   { key: 'orders', label: 'Orders' },
@@ -80,7 +81,12 @@ function OrdersTab({ orders, reload, refreshing, onRefresh }) {
                 {i.quantity} × {i.name}{i.note ? `  ·  “${i.note}”` : ''}
               </Text>
             ))}
-            <Text style={{ color: colors.text, fontWeight: '800', marginTop: 6 }}>{formatPrice(o.total)}</Text>
+            <Text style={{ color: colors.text, fontWeight: '800', marginTop: 6 }}>
+              {formatPrice(o.total)}
+              <Text style={{ color: o.payment?.status === 'Paid' ? colors.success : colors.textMuted, fontWeight: '600', fontSize: 12 }}>
+                {o.payment?.status === 'Paid' ? `  · Paid via ${o.payment.method} (${o.payment.transactionId})` : '  · Cash at restaurant'}
+              </Text>
+            </Text>
             <View style={[styles.row, { marginTop: spacing.sm, gap: spacing.sm, flexWrap: 'wrap' }]}>
               {next ? <AppButton small title={`Mark ${next}`} onPress={() => updateStatus(o.id, next)} /> : null}
               {canCancel(o.status) ? (
@@ -231,7 +237,7 @@ function MenuTab({ menuItems, reload, refreshing, onRefresh }) {
         const draft = priceDrafts[item.id];
         return (
           <View style={[styles.menuRow, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            <Text style={{ fontSize: 26 }}>{item.image}</Text>
+            <DishImage item={item} width={44} height={44} rounded={8} />
             <View style={{ flex: 1 }}>
               <Text style={{ color: item.isAvailable ? colors.text : colors.textMuted, fontWeight: '800' }} numberOfLines={1}>{item.name}</Text>
               <View style={[styles.row, { gap: 6, marginTop: 4 }]}>

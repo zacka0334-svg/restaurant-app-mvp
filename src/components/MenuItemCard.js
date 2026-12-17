@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { radius, spacing } from '../theme/colors';
+import DishImage from './DishImage';
 import { formatPrice } from '../utils/pricing';
 
 // Wrapped in React.memo: the card only re-renders when its own props change.
@@ -43,9 +44,7 @@ function MenuItemCard({ item, isFavourite, quantityInCart = 0, onAdd, onToggleFa
 
       {/* Right: dish image with heart + add button */}
       <View style={styles.side}>
-        <View style={[styles.imageBox, { backgroundColor: colors.surfaceAlt, opacity: disabled ? 0.4 : 1 }]}>
-          <Text style={styles.image}>{item.image}</Text>
-        </View>
+        <DishImage item={item} width={108} height={96} rounded={radius.md} dimmed={disabled} />
         <Pressable
           hitSlop={10}
           onPress={() => onToggleFavourite(item.id)}
@@ -92,9 +91,7 @@ const styles = StyleSheet.create({
   priceRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2 },
   price: { fontSize: 16, fontWeight: '900' },
   soldOut: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 5, paddingVertical: 1 },
-  side: { width: 96, alignItems: 'center', paddingBottom: 14 },
-  imageBox: { width: 96, height: 88, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
-  image: { fontSize: 46 },
+  side: { width: 108, alignItems: 'center', paddingBottom: 14 },
   heart: { position: 'absolute', top: 6, right: 6, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   addBtn: { position: 'absolute', bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 2, minWidth: 72, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 2 },
 });

@@ -11,6 +11,7 @@ import {
 import { AppButton, Card, Chip, EmptyState, Field, Screen, SectionTitle } from '../components/ui';
 import { radius, spacing } from '../theme/colors';
 import { formatPrice } from '../utils/pricing';
+import DishImage from '../components/DishImage';
 
 function buildPickupTimes() {
   // Next four 15-minute pickup windows, starting at least 20 minutes from now.
@@ -85,7 +86,7 @@ export default function CartScreen({ navigation }) {
   const renderItem = ({ item }) => (
     <Card style={{ marginBottom: spacing.md }}>
       <View style={styles.itemRow}>
-        <Text style={{ fontSize: 30 }}>{item.image}</Text>
+        <DishImage item={item} width={56} height={56} rounded={10} />
         <View style={{ flex: 1 }}>
           <Text style={[styles.itemName, { color: colors.text }]}>{item.name}</Text>
           <Text style={{ color: colors.textMuted }}>{formatPrice(item.price)} each</Text>

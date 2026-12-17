@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { api, setAuthToken } from '../api/client';
+import { api, setAuthToken, setUnauthorizedHandler } from '../api/client';
 
 const AuthContext = createContext(undefined);
 const SESSION_KEY = '@dastarkhwan/session'; // { token, user }
@@ -52,6 +52,14 @@ export function AuthProvider({ children }) {
     setUser(null);
     await AsyncStorage.removeItem(SESSION_KEY);
   }, []);
+
+  // If the server rejects our saved token (401), log out so the user can sign in again.
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      logout();
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [logout]);
 
   const value = useMemo(
     () => ({ user, token, login, register, logout, isHydrated }),

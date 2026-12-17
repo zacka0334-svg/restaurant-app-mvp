@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { View } from 'react-native';
 import { NavigationContainer, DarkTheme, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -118,11 +119,37 @@ function MainTabs() {
       initialRouteName={isManager ? 'DashboardTab' : 'MenuTab'}
       screenOptions={({ route }) => ({
         headerShown: false, // each tab has its own stack header
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
-        tabBarIcon: ({ color, size, focused }) => (
-          <Ionicons name={focused ? TAB_ICONS[route.name] : `${TAB_ICONS[route.name]}-outline`} size={size} color={color} />
+        // Dark bottom bar; the active tab gets a solid brand-colour pill.
+        tabBarActiveTintColor: colors.heroText,
+        tabBarInactiveTintColor: 'rgba(255,255,255,0.55)',
+        tabBarStyle: {
+          backgroundColor: colors.hero,
+          borderTopWidth: 0,
+          height: 68,
+          paddingTop: 8,
+          paddingBottom: 10,
+          borderTopLeftRadius: 18,
+          borderTopRightRadius: 18,
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '800' },
+        tabBarLabelPosition: 'below-icon', // same look on phone and wide web screens
+        tabBarIcon: ({ color, focused }) => (
+          <View
+            style={{
+              width: 54,
+              height: 30,
+              borderRadius: 15,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: focused ? colors.primary : 'transparent',
+            }}
+          >
+            <Ionicons
+              name={focused ? TAB_ICONS[route.name] : `${TAB_ICONS[route.name]}-outline`}
+              size={20}
+              color={focused ? colors.primaryText : color}
+            />
+          </View>
         ),
       })}
     >
@@ -138,7 +165,7 @@ function MainTabs() {
             options={{
               title: 'Cart',
               tabBarBadge: itemCount > 0 ? itemCount : undefined, // live item count badge
-              tabBarBadgeStyle: { backgroundColor: colors.primary, color: colors.primaryText },
+              tabBarBadgeStyle: { backgroundColor: colors.accent, color: '#1A0E07', fontWeight: '800' },
             }}
           />
           <Tab.Screen name="ReserveTab" component={ReserveStackScreen} options={{ title: 'Reserve' }} />

@@ -10,12 +10,37 @@ const menuRoutes = require('./routes/menuRoutes');
 const tableRoutes = require('./routes/tableRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const reservationRoutes = require('./routes/reservationRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(cors()); // allow the app / browser to call this server
 app.use(express.json()); // read JSON request bodies into req.body
+
+// Online (Netlify) express.json() sometimes gets an empty body, so we read it
+// from the raw text that netlify/functions/api.js saved for us.
+app.use((req, res, next) => {
+  const b = req.body;
+  const empty = !b || Buffer.isBuffer(b) || typeof b === 'string' || Object.keys(b).length === 0;
+  if (empty && req.rawBodyText) {
+    try {
+      req.body = JSON.parse(req.rawBodyText);
+    } catch {
+      return res.status(400).json({ message: 'Request body is not valid JSON' });
+    }
+  }
+  next();
+});
+
+// Online (Netlify / Vercel) start() below does not run, so each request first
+// makes sure MongoDB is connected. The connection is made only once.
+let dbConnection = null;
+app.use(async (req, res, next) => {
+  if (!dbConnection) dbConnection = connectDB();
+  await dbConnection;
+  next();
+});
 
 // Quick check that the server is alive (open it in the phone's browser).
 app.get('/api/health', (req, res) => {
@@ -27,6 +52,7 @@ app.use('/api/menu', menuRoutes);
 app.use('/api/tables', tableRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/reservations', reservationRoutes);
+app.use('/api/payments', paymentRoutes); // JazzCash / EasyPaisa sandbox
 
 // Any URL that did not match a route above.
 app.use((req, res) => {
@@ -48,11 +74,18 @@ async function start() {
     console.error('MONGO_URI and JWT_SECRET must be set in server/.env (see .env.example)');
     process.exit(1);
   }
-  await connectDB();
+  dbConnection = connectDB();
+  await dbConnection;
   // 0.0.0.0 = listen on the Wi-Fi address too, so the phone can reach it.
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }
 
-start();
+// On the laptop ("npm run dev") this file is run directly, so we start the
+// server ourselves. Netlify / Vercel only import the app, so start() does not run.
+if (require.main === module) {
+  start();
+}
+
+module.exports = app; // Netlify / Vercel use this exported app

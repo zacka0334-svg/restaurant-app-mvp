@@ -1,6 +1,9 @@
 {
   "name": "restaurant-app-mvp",
   "version": "1.0.0",
+  "description": "Dastarkhwan: restaurant ordering and reservation app (React Native + Expo)",
+  "author": "Sikander Hayat",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "main": "index.js",
   "scripts": {

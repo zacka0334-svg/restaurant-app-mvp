@@ -1,7 +1,7 @@
 {
   "name": "restaurant-app-server",
   "version": "1.0.0",
-  "description": "Express + MongoDB backend for the Dastarkhwan restaurant app (Assignment 2)",
+  "description": "Express + MongoDB backend for the Dastarkhwan restaurant app",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -10,7 +10,7 @@
     "test": "node --test tests/rules.test.js"
   },
   "author": "Sikander Hayat",
-  "license": "ISC",
+  "license": "SEE LICENSE IN ../LICENSE",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",

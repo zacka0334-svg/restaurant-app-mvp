@@ -1,28 +1,37 @@
-# 🍛 Dastarkhwan: Restaurant App (React Native + Node.js + MongoDB)
+<p align="center"><img src="docs/banner.jpg" alt="Dastarkhwan restaurant ordering and reservation app" width="100%"></p>
 
-**Name:** Sikander Hayat  
-**Reg No:** 9315  
-**Assignments:** A1 Restaurant App MVP (frontend) · **A2 Restaurant App with Server and Database**, Fall 2026
+# 🍛 Dastarkhwan: Restaurant Ordering & Reservation App
 
-▶️ **Demo video:** [Watch on YouTube](https://youtu.be/YJK7HI-pY0Q) · 🛒 **Full project download:** [Gumroad](https://sikanderdev.gumroad.com/l/dastarkhwan-a2)
+A full-stack restaurant app. Customers order food and book tables from their phones, and the manager runs orders, reservations and the menu from a live dashboard.
 
-A React Native (Expo) restaurant app. Diners browse the menu, search and sort it, fill a cart, apply promo codes, place dine-in or takeaway orders, book tables and track their orders. Managers run incoming orders, reservations and the menu from a dashboard.
+**React Native (Expo) · Node.js · Express · MongoDB · JWT**
 
-In **A2** the app talks to a **Node.js + Express server** with a **MongoDB** database, so every phone sees the same menu, orders and bookings.
+▶️ [Watch the demo](https://youtu.be/YJK7HI-pY0Q) · 🛒 [Get the full project](https://sikanderdev.gumroad.com/l/dastarkhwan-a2) · ✉️ [Custom app work](mailto:sikanderhayat.dev@gmail.com)
 
-| Deliverable | Location |
-|---|---|
-| **A2** SRS_v2, diagrams, Postman collection | [`A2/SRS_v2.pdf`](A2/SRS_v2.pdf), [`A2/diagrams/`](A2/diagrams), [`A2/restaurant-api.postman_collection.json`](A2/restaurant-api.postman_collection.json) |
-| **A2** Backend (Express + MongoDB) | [`server/`](server) (config, models, routes, controllers, middleware) |
-| **A2** App ↔ server code | [`src/api/client.js`](src/api/client.js), [`src/hooks/useApi.js`](src/hooks/useApi.js) |
-| **A2** Screenshots / video | [`A2/screenshots/`](A2/screenshots) · video: **ADD LINK** |
-| A1 SRS and UML | [`A1/SRS.pdf`](A1/SRS.pdf), [`A1/UML/`](A1/UML) |
-| A1 screenshots and demo video | [`docs/screenshots/`](docs/screenshots), [YouTube](https://youtu.be/YJK7HI-pY0Q) · [`docs/demo-video.mp4`](docs/demo-video.mp4) |
-| Tests | [`__tests__/`](__tests__) (app), [`server/tests/`](server/tests) (server rules) |
+## Features
+
+**For customers**
+- Browse the menu by category, search it and sort it by price or name
+- Cart with promo codes, dine-in or takeaway orders
+- Live order tracking: Pending → Preparing → Ready → Served
+- Table reservations, with booked time slots blocked automatically
+- Favourites, saved login and dark mode
+
+**For the restaurant manager**
+- One dashboard for incoming orders, reservations and the menu
+- Move orders through each stage with one tap
+- Show or hide menu items instantly
+
+**Under the hood**
+- React Native (Expo), React Navigation, Context + `useReducer`, custom hooks
+- Node.js + Express REST API with MongoDB (Mongoose)
+- Secure login with bcrypt and JWT, with customer and manager roles
+- Prices are totalled on the server, and double bookings are blocked (409)
+- Postman collection, SRS documents, UML diagrams and automated tests
 
 ---
 
-## A2. Running the server and the app
+## Getting started (server + app)
 
 ### Step 1: Start the server (laptop)
 
@@ -111,13 +120,39 @@ Import [`A2/restaurant-api.postman_collection.json`](A2/restaurant-api.postman_c
 | MONGO_URI and JWT_SECRET must be set | You did not create `server/.env` from `.env.example`. |
 | 401 on every request | Log out and log in again (token expires after 1 day). |
 
-### A2 screenshots
+### Screenshots
 
-Put the A2 screenshots in `A2/screenshots/` (Postman health, phone browser health, menuitems collection, Postman pass/fail, 401/403/201, two devices with the same price).
+See [Screenshots](#7-screenshots) below, or the [`docs/screenshots/`](docs/screenshots) folder.
 
-### A2 demo video
+### Demo video
 
-▶️ **ADD LINK** (two-device test, up to 4 minutes)
+▶️ [Watch on YouTube](https://youtu.be/YJK7HI-pY0Q) (about 2 minutes): customer login, menu and search, cart and promo code, placing and tracking an order, table reservation, and the manager updating the order.
+
+---
+
+## Author and ownership
+
+Designed and built by **Sikander Hayat** ([@zacka0334-svg](https://github.com/zacka0334-svg)), mobile and full-stack developer.
+
+© 2026 Sikander Hayat. All rights reserved. See [`LICENSE`](LICENSE). For licensing or custom work: sikanderhayat.dev@gmail.com
+
+---
+
+# Course submission: Mobile Application Development, Fall 2026
+
+**Student:** Sikander Hayat · **Reg No:** 9315  
+**Assignments:** A1 Restaurant App MVP (frontend) · **A2 Restaurant App with Server and Database**
+
+In **A2** the app talks to a **Node.js + Express server** with a **MongoDB** database, so every phone sees the same menu, orders and bookings.
+
+| Deliverable | Location |
+|---|---|
+| **A2** SRS_v2, diagrams, Postman collection | [`A2/SRS_v2.pdf`](A2/SRS_v2.pdf), [`A2/diagrams/`](A2/diagrams), [`A2/restaurant-api.postman_collection.json`](A2/restaurant-api.postman_collection.json) |
+| **A2** Backend (Express + MongoDB) | [`server/`](server) (config, models, routes, controllers, middleware) |
+| **A2** App ↔ server code | [`src/api/client.js`](src/api/client.js), [`src/hooks/useApi.js`](src/hooks/useApi.js) |
+| A1 SRS and UML | [`A1/SRS.pdf`](A1/SRS.pdf), [`A1/UML/`](A1/UML) |
+| Screenshots and demo video | [`docs/screenshots/`](docs/screenshots) · ▶️ [Demo on YouTube](https://youtu.be/YJK7HI-pY0Q) · [`docs/demo-video.mp4`](docs/demo-video.mp4) |
+| Tests | [`__tests__/`](__tests__) (app), [`server/tests/`](server/tests) (server rules) |
 
 ---
 
